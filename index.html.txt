@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Sobering Awakening | Official Book Site</title>
+    <style>
+        /* --- PREMIUM DESIGN STYLES --- */
+        :root {
+            --bg-dark: #0f172a;       /* Deep Slate Blue */
+            --bg-darker: #020617;     /* Almost Black */
+            --accent-gold: #fbbf24;   /* Bright Gold */
+            --text-main: #f1f5f9;     /* Off-white */
+            --text-muted: #94a3b8;    /* Grey for subtitles */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span { color: var(--accent-gold); }
+
+        .btn-nav {
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 8px 20px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-nav:hover {
+            background: var(--accent-gold);
+            color: var(--bg-darker);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+            padding: 2rem 5%;
+            background: radial-gradient(circle at top right, #1e293b, var(--bg-dark));
+        }
+
+        .hero-content {
+            max-width: 600px;
+            padding-right: 4rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.1);
+            color: var(--accent-gold);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--bg-darker);
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(251, 191, 36, 0.3);
+        }
+
+        /* 3D Book Cover Effect */
+        .book-container {
+            perspective: 1000px;
+        }
+
+        .book-img {
+            max-width: 350px;
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: -15px 15px 30px rgba(0,0,0,0.5), 0 0 20px rgba(251, 191, 36, 0.2);
+            transform: rotateY(-15deg);
+            transition: transform 0.5s;
+        }
+
+        .book-container:hover .book-img {
+            transform: rotateY(0deg) scale(1.02);
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        .section {
+            padding: 5rem 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-main);
+        }
+
+        .section-title span { border-bottom: 3px solid var(--accent-gold); }
+
+        .synopsis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .highlight-box {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials {
+            background: var(--bg-darker);
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--bg-dark);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .stars { color: var(--accent-gold); margin-bottom: 1rem; }
+        
+        .review-text {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+        }
+
+        footer a { color: var(--accent-gold); text-decoration: none; }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 4rem;}
+            .hero-content { padding-right: 0; margin-bottom: 3rem; }
+            .synopsis-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2.8rem; }
+            .book-img { max-width: 250px; transform: rotateY(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Jordon <span>Robertson</span></a>
+        <a href="https://www.amazon.com/dp/B0DJ227568" class="btn-nav">Buy on Amazon</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">New Release • Available on Kindle</span>
+            <h1>A Sobering Awakening</h1>
+            <p>In a world of noise, finding clarity is a revolutionary act. Discover the guide to reclaiming your perspective and mastering your reality.</p>
+            <a href="https://www.amazon.com/dp/B0DJ227568" class="cta-button">Read Now &rarr;</a>
+        </div>
+        <div class="book-container">
+            <img src="https://m.media-amazon.com/images/I/71Let7M+-KL._SY466_.jpg" alt="A Sobering Awakening Book Cover" class="book-img">
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title"><span>About The Book</span></h2>
+        <div class="synopsis-grid">
+            <div>
+                <p style="font-size: 1.1rem; color: #cbd5e1; margin-bottom: 1.5rem;">
+                    <em>A Sobering Awakening</em> is not just a book; it is a mirror. It challenges the comfortable illusions we live by and offers a stark, transformative look at reality.
+                </p>
+                <p style="color: var(--text-muted);">
+                    Jordon Robertson writes with a piercing honesty that cuts through the confusion of modern life. Whether you are seeking spiritual grounding, mental clarity, or simply a new way to view your struggles, this book provides the tools to wake up.
+                </p>
+            </div>
+            <div class="highlight-box">
+                <h3 style="color: white; margin-bottom: 1rem;">What You Will Discover:</h3>
+                <ul style="list-style: none; color: var(--text-muted); line-height: 2;">
+                    <li>✓ The root causes of mental fog</li>
+                    <li>✓ Techniques for radical self-honesty</li>
+                    <li>✓ How to turn realization into action</li>
+                    <li>✓ A path to lasting peace of mind</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="section-title"><span>Reader Reviews</span></h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"I didn't realize how much I was sleeping-walking through my own life until I read this. A powerful wake-up call."</p>
+                <strong>— Sarah J.</strong>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Honest, raw, and exactly what I needed. Robertson doesn't sugarcoat the truth, and that is why it works."</p>
+                <strong>— Amazon Customer</strong>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"A short but incredibly impactful read. Highly recommended for anyone feeling stuck."</p>
+                <strong>— Michael T.</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="text-align: center;">
+        <h2 class="section-title"><span>About the Author</span></h2>
+        <p style="max-width: 700px; margin: 0 auto; font-size: 1.1rem; color: var(--text-muted);">
+            Jordon Robertson is an author dedicated to exploring the human condition. Through his writing, he attempts to bridge the gap between complex philosophical ideas and practical, everyday living. <em>A Sobering Awakening</em> is his latest work available exclusively on Amazon.
+        </p>
+        <br><br>
+        <a href="https://www.amazon.com/dp/B0DJ227568" class="cta-button">Get Your Copy Today</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Jordon Robertson. All rights reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">Designed for the <a href="https://www.amazon.com/dp/B0DJ227568">Kindle Store</a> release.</p>
+    </footer>
+
+</body>
+</html>
